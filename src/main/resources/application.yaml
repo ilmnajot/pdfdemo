@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: pdfdemo
+  datasource:
+    url: jdbc:postgresql://ep-cool-breeze-bdc86axd-pooler.c-8.us-east-2.aws.neon.tech/neondb
+    username: neondb_owner
+    password: npg_pWTn8lZf0Sek
+    driver-class-name: org.postgresql.Driver
