@@ -1,14 +1,12 @@
 package com.example.pdfdemo.controller;
 
+import com.example.pdfdemo.dto.PdfDto;
 import com.example.pdfdemo.service.PdfService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
@@ -38,6 +36,14 @@ public class PdfController {
             @RequestParam(defaultValue = "0") float rotation
     ) {
         byte[] bytes = this.service.addPdf2(text, x, y, size, rotation);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(bytes);
+    }
+
+    @GetMapping("/v3/api/pdf")
+    public ResponseEntity<byte[]> pdfv3(@RequestBody PdfDto dto) {
+        byte[] bytes = this.service.pdfv3(dto);
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(bytes);
